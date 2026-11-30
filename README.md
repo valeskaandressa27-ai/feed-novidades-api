@@ -47,6 +47,19 @@ O projeto demonstra implementação de APIs REST, persistência relacional, inte
 
 A aplicação está organizada **por funcionalidade/domínio**, separando os módulos de loja, cliente, seguidor, novidade, feed e tratamento de erros. Dentro de cada módulo, as responsabilidades de controller, service, repository e DTO ficam próximas.
 
+```mermaid
+flowchart LR
+  C[Cliente] --> API[Spring Boot REST API]
+  L[Loja] --> API
+  API --> CTRL[Controllers]
+  CTRL --> SVC[Services]
+  SVC --> REP[Repositories / JPA]
+  REP --> DB[(PostgreSQL)]
+  DB --> FEED[Consulta do feed personalizado]
+```
+
+A consulta do feed combina novidades e vínculos de seguidores no PostgreSQL, com ordenação e limite aplicados no banco.
+
 ### Estratégia do feed: fan-out on read
 
 A publicação de uma novidade grava um único registro. O feed é montado quando o cliente consulta a API, por meio de um JOIN entre novidades e seguidores, com ordenação e limite executados no PostgreSQL.
