@@ -4,6 +4,8 @@
 
 API REST desenvolvida com **Java 21 e Spring Boot** para conectar clientes e lojas: clientes seguem lojas e recebem, em um feed personalizado, as novidades publicadas pelas lojas que acompanham.
 
+> **Contexto:** projeto desenvolvido como desafio técnico para um processo seletivo da LiveShop Turbo. A implementação demonstra decisões de modelagem, integridade relacional, concorrência, testes de integração e automação de CI.
+
 O projeto demonstra implementação de APIs REST, persistência relacional, integridade de dados, tratamento padronizado de erros, testes de integração com PostgreSQL e automação de CI.
 
 
